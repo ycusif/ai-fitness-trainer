@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw datasets and personal test footage
+data/
+A Multi-View Raw Video Dataset of Seven Fitness Ex/
+
+# Large experimental artifacts
+results/cnn_sequences/
+results/models/*_seed_*.pkl
+
+# Participant-level evaluation data
+results/subject_split.csv
+results/test_evaluation/test_predictions.csv
+results/error_analysis/incorrect_predictions.csv
+results/error_analysis/high_confidence_errors.csv
+results/error_analysis/subject_performance.csv
+results/error_analysis/accuracy_by_subject.png
+
+# Jupyter
+.ipynb_checkpoints/
