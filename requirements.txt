@@ -1,9 +1,9 @@
-﻿opencv-python
-mediapipe
+opencv-python
+mediapipe==0.10.14
 numpy
-streamlit
 pandas
 scikit-learn
 joblib
 matplotlib
 torch
+streamlit
