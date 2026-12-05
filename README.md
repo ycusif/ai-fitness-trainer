@@ -1,4 +1,10 @@
-﻿# AI Fitness Trainer
+# AI Fitness Trainer
+
+### Demo
+
+| Good form | Bad form |
+|---|---|
+| ![Good form](assets/demo_good.png) | ![Bad form](assets/demo_bad.png) |
 
 Real-time exercise form analysis using pose estimation (MediaPipe) and machine learning.
 The app counts reps and tells you whether your form is **good** or **bad** for biceps curls and squats,

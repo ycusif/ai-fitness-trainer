@@ -53,7 +53,7 @@ with mp_pose.Pose(
 
                 if MODE == "biceps":
                     angle, counter, stage, feedback = exercise.process(landmarks, mp_pose)
-                    form_status = "GOOD" if feedback == "Good" else "BAD"
+                    form_status = exercise.form_status
 
                 elif MODE == "squat":
                     angle, counter, stage, feedback, form_status = exercise.process(landmarks, mp_pose)

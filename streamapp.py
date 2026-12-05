@@ -1,3 +1,4 @@
+import base64
 import cv2
 import mediapipe as mp
 import tempfile
@@ -6,6 +7,19 @@ import streamlit as st
 from exercises.biceps import BicepsCurl
 from exercises.squat import Squat
 from utils import calculate_angle
+
+def show_frame(placeholder, bgr_frame):
+    """Render a frame as an inline base64 JPEG (avoids Streamlit media-file errors)."""
+    ok, buf = cv2.imencode(".jpg", bgr_frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    if not ok:
+        return
+    b64 = base64.b64encode(buf).decode("utf-8")
+    placeholder.markdown(
+        f'<img src="data:image/jpeg;base64,{b64}" style="width:100%;border-radius:12px;">',
+        unsafe_allow_html=True,
+    )
+
+
 
 st.set_page_config(
     page_title="AI Fitness Trainer",
@@ -223,7 +237,7 @@ def process_frame(frame, results, exercise, mode, mp_pose):
 
             if mode == "biceps":
                 angle, counter, stage, feedback = exercise.process(landmarks, mp_pose)
-                form_status = "GOOD" if feedback in ["Arm fully lowered", "Curling", "Top position", "Good"] else "BAD"
+                form_status = exercise.form_status
 
             elif mode == "squat":
                 angle, counter, stage, feedback, form_status = exercise.process(landmarks, mp_pose)
@@ -311,11 +325,7 @@ if run_button:
                             correct_frames += 1
                         accuracy = (correct_frames / total_frames) * 100 if total_frames > 0 else 0
 
-                        frame_placeholder.image(
-                            cv2.cvtColor(processed_frame, cv2.COLOR_BGR2RGB),
-                            channels="RGB",
-                            use_container_width=True
-                        )
+                        show_frame(frame_placeholder, processed_frame)
 
                         update_metrics(counter, stage, angle, form_status, feedback, accuracy)
 
@@ -347,11 +357,7 @@ if run_button:
                         correct_frames += 1
                     accuracy = (correct_frames / total_frames) * 100 if total_frames > 0 else 0
 
-                    frame_placeholder.image(
-                        cv2.cvtColor(processed_frame, cv2.COLOR_BGR2RGB),
-                        channels="RGB",
-                        use_container_width=True
-                    )
+                    show_frame(frame_placeholder, processed_frame)
 
                     update_metrics(counter, stage, angle, form_status, feedback, accuracy)
 
