@@ -1,41 +1,23 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-.Python
-
-# Virtual environments
+.ipynb_checkpoints/
 .venv/
 venv/
 env/
 
-# Secrets
-.env
-.env.*
-!.env.example
-
-# IDE and operating system
+# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Raw datasets and personal test footage
-data/
-A Multi-View Raw Video Dataset of Seven Fitness Ex/
+# Raw dataset (too large for GitHub - download separately)
+A Multi-View Raw Video Dataset of Seven Fitness Ex/Dataset*/
 
-# Large experimental artifacts
-results/cnn_sequences/
-results/models/*_seed_*.pkl
+# Large generated files
+results/cnn_sequences/*.npy
+results/models/*.pkl
 
-# Participant-level evaluation data
-results/subject_split.csv
-results/test_evaluation/test_predictions.csv
-results/error_analysis/incorrect_predictions.csv
-results/error_analysis/high_confidence_errors.csv
-results/error_analysis/subject_performance.csv
-results/error_analysis/accuracy_by_subject.png
-
-# Jupyter
-.ipynb_checkpoints/
+# Large demo videos (>10 MB) - keep small ones only if you want
+data/test_videos/*.mp4
