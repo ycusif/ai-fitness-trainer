@@ -1,4 +1,4 @@
-# AI Fitness Trainer
+﻿# AI Fitness Trainer
 
 Real-time exercise form analysis using pose estimation (MediaPipe) and machine learning.
 The app counts reps and tells you whether your form is **good** or **bad** for biceps curls and squats,
@@ -54,9 +54,10 @@ Random Forest, subject-independent held-out test set (60 videos, 5 subjects):
 This is a modest baseline; sequence models and better features are the next step.
 
 ## Roadmap
-- [ ] Finish `ml_models/compare_models.py`
+- [x] Finish `ml_models/compare_models.py`
 - [ ] Add more exercises to the live app
 - [ ] Improve good/bad form accuracy
 
 ## License
-Add a license of your choice (e.g. MIT).
+MIT License. See the [LICENSE](LICENSE) file.
+
